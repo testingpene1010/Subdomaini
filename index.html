@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subdomain Takeover POC - Security Research</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .warning-badge {
+            display: inline-block;
+            background: #ff6b35;
+            color: #fff;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff6b35, #f7c59f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .domain-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #ff6b35;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.5em;
+            color: #4ecdc4;
+            word-break: break-all;
+        }
+        
+        .info-section {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .info-section h2 {
+            color: #4ecdc4;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .info-section p, .info-section li {
+            color: #b8b8b8;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        
+        .info-section ul {
+            margin-left: 20px;
+        }
+        
+        .researcher {
+            background: linear-gradient(135deg, #ff6b35, #f7c59f);
+            color: #1a1a2e;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .researcher h2 {
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+        
+        .researcher-name {
+            font-size: 2em;
+            font-weight: bold;
+            color: #1a1a2e;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .timestamp {
+            color: #4ecdc4;
+            font-family: monospace;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="warning-badge">⚠️ Security Vulnerability Demonstration</div>
+        
+        <h1>Subdomain Takeover POC</h1>
+        
+        <div class="domain-box">
+            hivemind.avala.ai
+        </div>
+        
+        <div class="info-section">
+            <h2>🔍 Vulnerability Summary</h2>
+            <p>This subdomain is vulnerable to <strong>subdomain takeover</strong>. The DNS record points to Vercel's infrastructure, but the deployment no longer exists, allowing an attacker to claim this subdomain and serve arbitrary content.</p>
+        </div>
+        
+        <div class="info-section">
+            <h2>⚡ Technical Details</h2>
+            <ul>
+                <li><strong>DNS CNAME:</strong> dceff0565060ab90.vercel-dns-016.com</li>
+                <li><strong>Platform:</strong> Vercel</li>
+                <li><strong>Error:</strong> DEPLOYMENT_NOT_FOUND</li>
+                <li><strong>Risk Level:</strong> High</li>
+            </ul>
+        </div>
+        
+        <div class="info-section">
+            <h2>🛡️ Impact</h2>
+            <ul>
+                <li>Phishing attacks using the compromised subdomain</li>
+                <li>Session cookie theft via XSS</li>
+                <li>Reputation damage to the domain owner</li>
+                <li>SSL certificate hijacking</li>
+                <li>Email spoofing (if MX records are misconfigured)</li>
+            </ul>
+        </div>
+        
+        <div class="info-section">
+            <h2>✅ Remediation</h2>
+            <ul>
+                <li>Remove the CNAME record from DNS if not needed</li>
+                <li>Reclaim the deployment on Vercel</li>
+                <li>Implement monitoring for dangling DNS records</li>
+                <li>Use DNS validation before deleting cloud resources</li>
+            </ul>
+        </div>
+        
+        <div class="researcher">
+            <h2>🔬 Security Researcher</h2>
+            <div class="researcher-name">Vikash</div>
+            <p style="color: #1a1a2e; margin-top: 10px;">This POC was created for authorized security testing purposes only.</p>
+        </div>
+        
+        <div class="footer">
+            <p>This page demonstrates a security vulnerability. No malicious activity has been performed.</p>
+            <div class="timestamp" id="timestamp"></div>
+        </div>
+    </div>
+    
+    <script>
+        // Display current timestamp
+        document.getElementById('timestamp').textContent = 'POC Generated: ' + new Date().toUTCString();
+        
+        // Log for demonstration purposes
+        console.log('%c🔒 Subdomain Takeover POC by Vikash', 'color: #ff6b35; font-size: 20px; font-weight: bold;');
+        console.log('%cThis is a security research demonstration.', 'color: #4ecdc4; font-size: 14px;');
+        console.log('Domain: hivemind.avala.ai');
+        console.log('Vulnerability: Subdomain Takeover (Vercel)');
+    </script>
+</body>
+</html>
